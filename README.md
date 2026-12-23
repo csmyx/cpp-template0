@@ -1,6 +1,6 @@
 # C++ Project Template
 
-C++23 project template with CMake presets (Ninja generator) for GCC/Clang and Debug/Release builds.
+C++23 project template with CMake presets (Ninja generator) for GCC/Clang and Debug/Release builds, supporting both libstdc++ and libc++.
 
 ## Create a new project
 
@@ -15,6 +15,12 @@ Choose Clang:
 
 ```bash
 make debug COMPILER=clang
+```
+
+Choose Clang with libc++ (requires clang++ and libc++ installed):
+
+```bash
+make debug COMPILER=clang STDLIB=libc++
 ```
 
 ## Install the generator
@@ -72,16 +78,21 @@ Priority: `CPP_TEMPLATE_DIR` > `template_dir` in config file > remote clone.
 
 All presets use the Ninja generator.
 
-| Preset | Build type | Compiler |
-| --- | --- | --- |
-| `debug-gcc` | Debug | GCC |
-| `debug-clang` | Debug | Clang |
-| `release-gcc` | Release | GCC |
-| `release-clang` | Release | Clang |
+| Preset | Build type | Compiler | Standard library |
+| --- | --- | --- | --- |
+| `debug-gcc` | Debug | GCC | libstdc++ |
+| `debug-clang` | Debug | Clang | libstdc++ |
+| `debug-clang-libcxx` | Debug | Clang | libc++ |
+| `release-gcc` | Release | GCC | libstdc++ |
+| `release-clang` | Release | Clang | libstdc++ |
+| `release-clang-libcxx` | Release | Clang | libc++ |
 
 ```bash
 cmake --preset debug-clang
 cmake --build --preset debug-clang
+
+cmake --preset debug-clang-libcxx
+cmake --build --preset debug-clang-libcxx
 ```
 
 ## Make targets
@@ -92,5 +103,9 @@ make release            # configure and build Release (GCC)
 make run                # build Debug and run the executable
 make debug COMPILER=clang
 make run COMPILER=clang
+make debug COMPILER=clang STDLIB=libc++
+make run COMPILER=clang STDLIB=libc++
 make clean
 ```
+
+`STDLIB` defaults to `libstdc++`. Setting `STDLIB=libc++` requires `COMPILER=clang`; GCC only supports libstdc++.
