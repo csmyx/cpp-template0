@@ -5,7 +5,7 @@ C++23 project template with CMake presets for GCC/Clang and Debug/Release builds
 ## Create a new project
 
 ```bash
-./scripts/new-cpp-demo my_app
+new-cpp-demo my_app
 cd my_app
 make debug
 ```
@@ -19,9 +19,53 @@ make debug COMPILER=clang
 ## Install the generator
 
 ```bash
-ln -s "$(pwd)/scripts/new-cpp-demo" ~/.local/bin/new-cpp-demo
+mkdir -p ~/.local/bin
+cp scripts/new-cpp-demo ~/.local/bin/new-cpp-demo
+chmod +x ~/.local/bin/new-cpp-demo
+```
+
+## Template source
+
+The generator supports two modes.
+
+### Local template directory
+
+Use a local checkout of this repository instead of cloning on every run. Set
+`CPP_TEMPLATE_DIR` in your shell (Fish example):
+
+```fish
+set -gx CPP_TEMPLATE_DIR /path/to/cpp-template
+```
+
+Or create a persistent config file:
+
+```bash
+mkdir -p ~/.config/new-cpp-demo
+cat > ~/.config/new-cpp-demo/config <<'EOF'
+template_dir=/path/to/cpp-template
+EOF
+```
+
+`template_dir` also supports `~/` paths.
+
+### Remote repository
+
+If `CPP_TEMPLATE_DIR` and `template_dir` are not set, the script clones the
+template from the remote repository on every run:
+
+```bash
+git@github.com:csmyx/cpp-template0.git
+```
+
+You can override the repository and branch with environment variables:
+
+```bash
+CPP_TEMPLATE_REPO=git@github.com:user/repo.git \
+CPP_TEMPLATE_BRANCH=main \
 new-cpp-demo my_app
 ```
+
+Priority: `CPP_TEMPLATE_DIR` > `template_dir` in config file > remote clone.
 
 ## Presets
 
