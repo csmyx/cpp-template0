@@ -74,4 +74,4 @@ git add .
 git commit -qm "chore: initial project"
 
 echo "Created $dest"
-echo "Next: cd $dest && make debug"
+echo "Next: cd $dest && make run"

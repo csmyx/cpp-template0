@@ -1,6 +1,6 @@
 # C++ Project Template
 
-C++23 project template with CMake presets for GCC/Clang and Debug/Release builds.
+C++23 project template with CMake presets (Ninja generator) for GCC/Clang and Debug/Release builds.
 
 ## Create a new project
 
@@ -8,6 +8,7 @@ C++23 project template with CMake presets for GCC/Clang and Debug/Release builds
 new-cpp-demo my_app
 cd my_app
 make debug
+make run
 ```
 
 Choose Clang:
@@ -69,6 +70,8 @@ Priority: `CPP_TEMPLATE_DIR` > `template_dir` in config file > remote clone.
 
 ## Presets
 
+All presets use the Ninja generator.
+
 | Preset | Build type | Compiler |
 | --- | --- | --- |
 | `debug-gcc` | Debug | GCC |
@@ -79,4 +82,15 @@ Priority: `CPP_TEMPLATE_DIR` > `template_dir` in config file > remote clone.
 ```bash
 cmake --preset debug-clang
 cmake --build --preset debug-clang
+```
+
+## Make targets
+
+```bash
+make debug              # configure and build Debug (GCC)
+make release            # configure and build Release (GCC)
+make run                # build Debug and run the executable
+make debug COMPILER=clang
+make run COMPILER=clang
+make clean
 ```

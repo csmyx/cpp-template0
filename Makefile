@@ -1,6 +1,7 @@
 COMPILER ?= gcc
+TARGET ?= __PROJECT_NAME__
 
-.PHONY: debug release clean
+.PHONY: debug release run clean
 
 debug:
 	cmake --preset debug-$(COMPILER)
@@ -9,6 +10,9 @@ debug:
 release:
 	cmake --preset release-$(COMPILER)
 	cmake --build --preset release-$(COMPILER)
+
+run: debug
+	./build/debug-$(COMPILER)/$(TARGET)
 
 clean:
 	rm -rf build compile_commands.json

@@ -14,7 +14,8 @@
         "CMAKE_BUILD_TYPE": "Debug",
         "CMAKE_CXX_COMPILER": "g++",
         "CMAKE_EXPORT_COMPILE_COMMANDS": "ON"
-      }
+      },
+      "generator": "Ninja"
     },
     {
       "name": "debug-clang",
@@ -24,7 +25,8 @@
         "CMAKE_BUILD_TYPE": "Debug",
         "CMAKE_CXX_COMPILER": "clang++",
         "CMAKE_EXPORT_COMPILE_COMMANDS": "ON"
-      }
+      },
+      "generator": "Ninja"
     },
     {
       "name": "release-gcc",
@@ -34,7 +36,8 @@
         "CMAKE_BUILD_TYPE": "Release",
         "CMAKE_CXX_COMPILER": "g++",
         "CMAKE_EXPORT_COMPILE_COMMANDS": "ON"
-      }
+      },
+      "generator": "Ninja"
     },
     {
       "name": "release-clang",
@@ -44,7 +47,8 @@
         "CMAKE_BUILD_TYPE": "Release",
         "CMAKE_CXX_COMPILER": "clang++",
         "CMAKE_EXPORT_COMPILE_COMMANDS": "ON"
-      }
+      },
+      "generator": "Ninja"
     }
   ],
   "buildPresets": [
