@@ -3,17 +3,8 @@ set -euo pipefail
 
 name="${1:?usage: new-cpp-demo <project-name> [destination]}"
 dest="${2:-$name}"
-script_dir="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")" && pwd)"
-template="${CPP_TEMPLATE_DIR:-$(cd "$script_dir/.." && pwd)}"
-
-if [[ ! -f "$template/CMakeLists.txt" ]] ||
-    ! grep -q '__PROJECT_NAME__' "$template/CMakeLists.txt"; then
-    echo "Error: '$template' is not a cpp-template directory." >&2
-    echo "Install with a symlink:" >&2
-    echo "  ln -sfn <cpp-template>/scripts/new-cpp-demo ~/.local/bin/new-cpp-demo" >&2
-    echo "Or set CPP_TEMPLATE_DIR=<path-to-cpp-template>." >&2
-    exit 1
-fi
+repo="${CPP_TEMPLATE_REPO:-git@github.com:csmyx/cpp-template0.git}"
+branch="${CPP_TEMPLATE_BRANCH:-main}"
 
 [[ "$name" =~ ^[A-Za-z][A-Za-z0-9_-]*$ ]] || {
 	echo "Invalid project name: $name" >&2
@@ -23,6 +14,18 @@ fi
 	echo "Destination already exists: $dest" >&2
 	exit 1
 }
+
+tmp="$(mktemp -d)"
+trap 'rm -rf "$tmp"' EXIT
+
+git clone --quiet --depth 1 --branch "$branch" "$repo" "$tmp/template"
+template="$tmp/template"
+
+if [[ ! -f "$template/CMakeLists.txt" ]] ||
+	! grep -q '__PROJECT_NAME__' "$template/CMakeLists.txt"; then
+	echo "Error: '$repo' is not a cpp-template repository." >&2
+	exit 1
+fi
 
 mkdir -p "$dest"
 tar -C "$template" \
