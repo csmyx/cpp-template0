@@ -6,6 +6,15 @@ dest="${2:-$name}"
 script_dir="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")" && pwd)"
 template="${CPP_TEMPLATE_DIR:-$(cd "$script_dir/.." && pwd)}"
 
+if [[ ! -f "$template/CMakeLists.txt" ]] ||
+    ! grep -q '__PROJECT_NAME__' "$template/CMakeLists.txt"; then
+    echo "Error: '$template' is not a cpp-template directory." >&2
+    echo "Install with a symlink:" >&2
+    echo "  ln -sfn <cpp-template>/scripts/new-cpp-demo ~/.local/bin/new-cpp-demo" >&2
+    echo "Or set CPP_TEMPLATE_DIR=<path-to-cpp-template>." >&2
+    exit 1
+fi
+
 [[ "$name" =~ ^[A-Za-z][A-Za-z0-9_-]*$ ]] || {
 	echo "Invalid project name: $name" >&2
 	exit 1
@@ -17,10 +26,12 @@ template="${CPP_TEMPLATE_DIR:-$(cd "$script_dir/.." && pwd)}"
 
 mkdir -p "$dest"
 tar -C "$template" \
-	--exclude=.git \
-	--exclude=build \
-	--exclude=.cache \
-	--exclude=compile_commands.json \
+	--exclude=./.git \
+	--exclude=./build \
+	--exclude=./.cache \
+	--exclude=./compile_commands.json \
+	--exclude=./scripts \
+	--exclude=./README.md \
 	-cf - . | tar -x -C "$dest"
 
 while IFS= read -r -d '' file; do
