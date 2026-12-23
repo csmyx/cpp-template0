@@ -1,30 +1,30 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-name="${1:?usage: new-cpp-project <project-name> [destination]}"
+name="${1:?usage: new-cpp-demo <project-name> [destination]}"
 dest="${2:-$name}"
 script_dir="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")" && pwd)"
 template="${CPP_TEMPLATE_DIR:-$(cd "$script_dir/.." && pwd)}"
 
 [[ "$name" =~ ^[A-Za-z][A-Za-z0-9_-]*$ ]] || {
-    echo "Invalid project name: $name" >&2
-    exit 1
+	echo "Invalid project name: $name" >&2
+	exit 1
 }
 [[ ! -e "$dest" ]] || {
-    echo "Destination already exists: $dest" >&2
-    exit 1
+	echo "Destination already exists: $dest" >&2
+	exit 1
 }
 
 mkdir -p "$dest"
 tar -C "$template" \
-    --exclude=.git \
-    --exclude=build \
-    --exclude=.cache \
-    --exclude=compile_commands.json \
-    -cf - . | tar -x -C "$dest"
+	--exclude=.git \
+	--exclude=build \
+	--exclude=.cache \
+	--exclude=compile_commands.json \
+	-cf - . | tar -x -C "$dest"
 
 while IFS= read -r -d '' file; do
-    sed -i "s/__PROJECT_NAME__/$name/g" "$file"
+	sed -i "s/__PROJECT_NAME__/$name/g" "$file"
 done < <(grep -rlZ '__PROJECT_NAME__' "$dest")
 
 cd "$dest"

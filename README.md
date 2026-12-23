@@ -5,7 +5,7 @@ C++23 project template with CMake presets for GCC/Clang and Debug/Release builds
 ## Create a new project
 
 ```bash
-./scripts/new-cpp-project my_app
+./scripts/new-cpp-demo my_app
 cd my_app
 make debug
 ```
@@ -19,8 +19,8 @@ make debug COMPILER=clang
 ## Install the generator
 
 ```bash
-ln -s "$(pwd)/scripts/new-cpp-project" ~/.local/bin/new-cpp-project
-new-cpp-project my_app
+ln -s "$(pwd)/scripts/new-cpp-demo" ~/.local/bin/new-cpp-demo
+new-cpp-demo my_app
 ```
 
 ## Presets
