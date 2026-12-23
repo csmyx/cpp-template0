@@ -5,6 +5,21 @@ name="${1:?usage: new-cpp-demo <project-name> [destination]}"
 dest="${2:-$name}"
 repo="${CPP_TEMPLATE_REPO:-git@github.com:csmyx/cpp-template0.git}"
 branch="${CPP_TEMPLATE_BRANCH:-main}"
+config_file="${XDG_CONFIG_HOME:-$HOME/.config}/new-cpp-demo/config"
+local_template="${CPP_TEMPLATE_DIR:-}"
+
+if [[ -z "$local_template" && -f "$config_file" ]]; then
+	while IFS='=' read -r key value; do
+		key="${key#"${key%%[![:space:]]*}"}"
+		key="${key%"${key##*[![:space:]]}"}"
+		value="${value#"${value%%[![:space:]]*}"}"
+		value="${value%"${value##*[![:space:]]}"}"
+		if [[ "$key" == "template_dir" ]]; then
+			local_template="$value"
+		fi
+	done < "$config_file"
+fi
+local_template="${local_template/#\~/$HOME}"
 
 [[ "$name" =~ ^[A-Za-z][A-Za-z0-9_-]*$ ]] || {
 	echo "Invalid project name: $name" >&2
@@ -15,15 +30,27 @@ branch="${CPP_TEMPLATE_BRANCH:-main}"
 	exit 1
 }
 
-tmp="$(mktemp -d)"
-trap 'rm -rf "$tmp"' EXIT
+tmp=""
+cleanup() {
+	if [[ -n "$tmp" ]]; then
+		rm -rf "$tmp"
+	fi
+}
+trap cleanup EXIT
 
-git clone --quiet --depth 1 --branch "$branch" "$repo" "$tmp/template"
-template="$tmp/template"
+if [[ -n "$local_template" ]]; then
+	echo "Template source: local directory '$local_template'"
+	template="$local_template"
+else
+	echo "Template source: remote repository '$repo' (branch '$branch')"
+	tmp="$(mktemp -d)"
+	git clone --quiet --depth 1 --branch "$branch" "$repo" "$tmp/template"
+	template="$tmp/template"
+fi
 
 if [[ ! -f "$template/CMakeLists.txt" ]] ||
 	! grep -q '__PROJECT_NAME__' "$template/CMakeLists.txt"; then
-	echo "Error: '$repo' is not a cpp-template repository." >&2
+	echo "Error: '$template' is not a valid cpp-template directory." >&2
 	exit 1
 fi
 
