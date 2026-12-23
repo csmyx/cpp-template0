@@ -1,0 +1,43 @@
+# .clang-tidy — static analysis config for clang-tidy.
+# Uses compile_commands.json from build/debug-gcc/ (see .clangd).
+---
+Checks: >
+  -*,
+  bugprone-*,
+  cert-*,
+  cppcoreguidelines-pro-type-cstyle-cast,
+  cppcoreguidelines-slicing,
+  cppcoreguidelines-pro-bounds-pointer-arithmetic,
+  modernize-*,
+  performance-*,
+  readability-*,
+  -bugprone-easily-swappable-parameters,
+  -bugprone-narrowing-conversions,
+  -modernize-use-trailing-return-type,
+  -modernize-avoid-c-arrays,
+  -readability-magic-numbers,
+  -readability-identifier-length,
+  -readability-named-parameter,
+  -cppcoreguidelines-avoid-magic-numbers,
+  -cppcoreguidelines-pro-bounds-array-to-pointer-decay,
+  -cppcoreguidelines-pro-bounds-constant-array-index,
+  -cert-err58-cpp,
+  -readability-function-cognitive-complexity
+
+# Warnings that catch common bugs:
+#   -Wreorder (clang) / cppcoreguidelines-pro-type-member-init (clang-tidy)
+#   -Wuninitialized / clang-analyzer-core.uninitialized
+CheckOptions:
+  - key:   readability-braces-around-statements.ShortStatementOnOwnLine
+    value: 'false'
+  - key:   readability-braces-around-statements.CouldOnlyFitCondBraces
+    value: 'false'
+  - key:   modernize-use-default-member-init.UseAssignment
+    value: '1'
+  - key:   performance-unnecessary-value-param.AllowedTypes
+    value: 'std::string_view;std::span'
+  - key:   readability-else-after-return.WarnOnUnfixable
+    value: '1'
+
+# Limit analysis to project files; skip third-party headers.
+HeaderFilterRegex: '.*'

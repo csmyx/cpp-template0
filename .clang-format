@@ -1,0 +1,84 @@
+# .clang-format — style guide for the project.
+# Based on Google style, tuned for modern C++ (4-space indent,
+# trailing return types, `auto` return).
+---
+Language:        Cpp
+Standard:        c++23
+
+# Indentation
+IndentWidth:     4
+TabWidth:        4
+UseTab:          Never
+ContinuationIndentWidth: 4
+AccessModifierOffset: -4
+IndentCaseLabels: true
+IndentPPDirectives: BeforeHash
+NamespaceIndentation: None
+
+# Braces — K&R / Attach style: opening brace on the same line as the
+# control statement / declaration; `else`, `catch`, `while` in do-while
+# also stay on the same line as the preceding `}`.
+BreakBeforeBraces: Custom
+BraceWrapping:
+  AfterClass:      false
+  AfterControlStatement: Never
+  AfterEnum:       false
+  AfterFunction:   false
+  AfterNamespace:  false
+  AfterStruct:     false
+  AfterUnion:      false
+  AfterExternBlock: false
+  BeforeCatch:     false
+  BeforeElse:      false
+  BeforeWhile:     false
+  IndentBraces:    false
+  SplitEmptyFunction: false
+  SplitEmptyRecord: false
+  SplitEmptyNamespace: false
+
+# Line length
+ColumnLimit:     100
+
+# Pointers / references
+DerivePointerAlignment: false
+PointerAlignment: Right
+ReferenceAlignment: Right
+
+# Includes
+SortIncludes: CaseSensitive
+IncludeBlocks: Regroup
+IncludeCategories:
+  # Own headers first (with quotes)
+  - Regex:           '^"[^/]*\.h"$'
+    Priority:       1
+  # C system headers
+  - Regex:           '^<[^/]*>$'
+    Priority:       2
+  # C++ standard headers
+  - Regex:           '^<[^/]+/[^/]+>$'
+    Priority:       3
+  # Project headers in quotes
+  - Regex:           '^".*"$'
+    Priority:       4
+
+# Misc
+AlignAfterOpenBracket: Align
+AllowAllParametersOfDeclarationOnNextLine: true
+AllowShortFunctionsOnASingleLine: Inline
+AllowShortIfStatementsOnASingleLine: Never
+AllowShortLoopsOnASingleLine: false
+AlwaysBreakTemplateDeclarations: Yes
+BinPackArguments: false
+BinPackParameters: false
+BreakConstructorInitializers: BeforeColon
+ConstructorInitializerIndentWidth: 4
+FixNamespaceComments: true
+KeepEmptyLinesAtTheStartOfBlocks: false
+MaxEmptyLinesToKeep: 2
+ReflowComments: true
+SortUsingDeclarations: true
+SpaceAfterCStyleCast: false
+SpaceAfterTemplateKeyword: false
+SpaceBeforeAssignmentOperators: true
+SpaceBeforeParens: ControlStatements
+SpacesInParentheses: false
