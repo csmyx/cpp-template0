@@ -1,5 +1,5 @@
 # .clang-tidy — static analysis config for clang-tidy.
-# Uses compile_commands.json from build/debug-gcc/ (see .clangd).
+# Uses the root compile_commands.json symlink created by CMake (see .clangd).
 ---
 Checks: >
   -*,

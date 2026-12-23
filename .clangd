@@ -1,2 +1,4 @@
 CompileFlags:
-  CompilationDatabase: build/debug-gcc
+  # Use the compile_commands.json symlink that CMake creates at the project root.
+  # It always points to the most recently configured preset's build directory.
+  CompilationDatabase: .
