@@ -5,6 +5,8 @@ set(CMAKE_CXX_STANDARD 23)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
+option(USE_LIBCXX "Link against libc++ instead of libstdc++ (requires Clang)" OFF)
+
 # Generate compile_commands.json in the build directory.
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
@@ -24,3 +26,11 @@ file(CREATE_LINK
     SYMBOLIC)
 
 add_executable(__PROJECT_NAME__ src/main.cpp)
+
+if(USE_LIBCXX)
+    if(NOT CMAKE_CXX_COMPILER_ID MATCHES "Clang")
+        message(FATAL_ERROR "USE_LIBCXX=ON requires clang++ (got ${CMAKE_CXX_COMPILER_ID})")
+    endif()
+    target_compile_options(__PROJECT_NAME__ PRIVATE -stdlib=libc++)
+    target_link_options(__PROJECT_NAME__ PRIVATE -stdlib=libc++)
+endif()

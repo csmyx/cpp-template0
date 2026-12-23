@@ -29,6 +29,19 @@
       "generator": "Ninja"
     },
     {
+      "name": "debug-clang-libcxx",
+      "displayName": "Debug (Clang + libc++)",
+      "binaryDir": "${sourceDir}/build/debug-clang-libcxx",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "CMAKE_CXX_COMPILER": "clang++",
+        "CMAKE_CXX_FLAGS": "-stdlib=libc++",
+        "USE_LIBCXX": "ON",
+        "CMAKE_EXPORT_COMPILE_COMMANDS": "ON"
+      },
+      "generator": "Ninja"
+    },
+    {
       "name": "release-gcc",
       "displayName": "Release (GCC)",
       "binaryDir": "${sourceDir}/build/release-gcc",
@@ -49,6 +62,19 @@
         "CMAKE_EXPORT_COMPILE_COMMANDS": "ON"
       },
       "generator": "Ninja"
+    },
+    {
+      "name": "release-clang-libcxx",
+      "displayName": "Release (Clang + libc++)",
+      "binaryDir": "${sourceDir}/build/release-clang-libcxx",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "CMAKE_CXX_COMPILER": "clang++",
+        "CMAKE_CXX_FLAGS": "-stdlib=libc++",
+        "USE_LIBCXX": "ON",
+        "CMAKE_EXPORT_COMPILE_COMMANDS": "ON"
+      },
+      "generator": "Ninja"
     }
   ],
   "buildPresets": [
@@ -61,12 +87,20 @@
       "configurePreset": "debug-clang"
     },
     {
+      "name": "debug-clang-libcxx",
+      "configurePreset": "debug-clang-libcxx"
+    },
+    {
       "name": "release-gcc",
       "configurePreset": "release-gcc"
     },
     {
       "name": "release-clang",
       "configurePreset": "release-clang"
+    },
+    {
+      "name": "release-clang-libcxx",
+      "configurePreset": "release-clang-libcxx"
     }
   ]
 }
